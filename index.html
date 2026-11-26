@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бытие в философии</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: sticky nav, deep-navy hero with rings, four reading parts with one interactive each, then a full-width quiz stage. */
+:root{
+  --bg:#EDF1F5; --surface:#FFFFFF; --ink:#0E1B2C; --muted:#52627A; --line:#D2DBE5;
+  --accent:#0C7C74; --accent-ink:#FFFFFF; --accent-soft:#D8EFEC;
+  --warm:#C9772A; --warm-soft:#F8E6D2;
+  --hero-bg:#12284A; --hero-fg:#EAF1F8; --hero-muted:#A9BBD3; --hero-line:#2C4A78;
+  --stage:#0F2140; --stage-fg:#EAF1F8; --stage-muted:#A9BBD3; --stage-card:#183057;
+  --ok:#0C8A52; --bad:#C23B4E;
+  --a1:#0C7C74; --a1t:#FFFFFF; --a2:#E8A33D; --a2t:#1A1204; --a3:#4C5BC4; --a3t:#FFFFFF; --a4:#C2406A; --a4t:#FFFFFF;
+  --f-display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --f-body:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1522; --surface:#12233A; --ink:#E6EEF6; --muted:#9DB0C6; --line:#223652;
+  --accent:#3CC3B6; --accent-ink:#06211E; --accent-soft:#12384A;
+  --warm:#F0A04B; --warm-soft:#3A2A18;
+  --hero-bg:#0E1F3A; --stage:#0B1A31; --stage-card:#142848; --ok:#3CC987; --bad:#F0788A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1522; --surface:#12233A; --ink:#E6EEF6; --muted:#9DB0C6; --line:#223652;
+  --accent:#3CC3B6; --accent-ink:#06211E; --accent-soft:#12384A;
+  --warm:#F0A04B; --warm-soft:#3A2A18;
+  --hero-bg:#0E1F3A; --stage:#0B1A31; --stage-card:#142848; --ok:#3CC987; --bad:#F0788A; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.02em;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.links a.on{background:var(--accent-soft);color:var(--ink)}
+.links a.cta{background:var(--accent);color:var(--accent-ink)}
+.bar{height:3px;background:transparent}
+.bar i{display:block;height:100%;width:0;background:var(--warm)}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);position:relative;overflow:hidden}
+.hero .rings{position:absolute;right:-8%;top:50%;width:min(760px,95vw);transform:translateY(-50%);opacity:.9;pointer-events:none}
+.hero .wrap{position:relative;padding-block:clamp(56px,10vw,120px) clamp(48px,8vw,96px)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-muted)}
+.hero h1{font-size:clamp(3.4rem,14vw,9rem);margin:18px 0 20px;letter-spacing:-.02em}
+.hero .lede{max-width:34ch;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.45;color:var(--hero-fg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:var(--hero-muted);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{border:0;border-radius:12px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--warm);color:#1A1204}
+.btn.sec{background:transparent;border:1.5px solid var(--hero-line);color:var(--hero-fg)}
+.btn:hover{filter:brightness(1.08)}
+
+/* parts */
+.part{padding-block:clamp(56px,9vw,104px);scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
+.part + .part{border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.part h2{font-size:clamp(1.8rem,5vw,3rem);margin:10px 0 22px}
+.prose{max-width:62ch;font-size:clamp(1.05rem,2vw,1.2rem)}
+.prose b{font-weight:600;background:linear-gradient(transparent 62%,var(--warm-soft) 62%)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.recall{margin-top:36px;max-width:62ch;background:var(--accent-soft);border-radius:14px;padding:18px 22px}
+.recall small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.recall p{font-weight:500}
+
+/* spectrum */
+.spec{margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px clamp(16px,3vw,32px) 22px}
+.spec .ends{display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);gap:12px}
+.spec .line{height:10px;border-radius:999px;margin:12px 0 18px;background:linear-gradient(90deg,var(--warm),var(--accent))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
+.spec .note{margin-top:16px;font-weight:500}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.tab{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.tab .n{font-family:var(--f-display);font-size:13px;color:var(--muted)}
+.tab b{font-size:16px;line-height:1.25}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.panel{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px)}
+.panel h3{font-size:clamp(1.2rem,3vw,1.6rem);margin-bottom:12px}
+.panel p{max-width:60ch}
+.panel .chips{margin-top:18px}
+.panel .chip{background:var(--accent-soft);border-color:transparent}
+
+/* seed */
+.seed{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.seed svg{display:block;width:100%;height:auto;max-height:300px}
+.range{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.range label{font-size:14px;font-weight:600;color:var(--muted);flex:none}
+.range input{flex:1;min-width:0;accent-color:var(--accent);height:28px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border-radius:14px;padding:14px 16px;border:1.5px solid var(--line);min-width:0}
+.box small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.box strong{display:block;font-family:var(--f-display);font-size:18px;margin-top:4px}
+.box.act{background:var(--accent-soft);border-color:transparent}
+.box.pot{background:var(--warm-soft);border-color:transparent}
+.cap{margin-top:14px;font-weight:500;min-height:3.3em}
+
+/* debate */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.side{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px 18px;text-align:left}
+.side h3{font-size:clamp(1.1rem,2.6vw,1.5rem)}
+.side p{margin-top:6px;font-size:15px;color:var(--muted)}
+.side[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.side[aria-pressed="true"] p{color:var(--ink)}
+.flow{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px)}
+.flow .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.node{border-radius:14px;padding:14px 20px;font-family:var(--f-display);font-weight:700;font-size:clamp(1rem,2.4vw,1.3rem)}
+.node small{display:block;font-family:var(--f-body);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.node.first{background:var(--accent);color:var(--accent-ink)}
+.node.second{background:var(--bg);border:1.5px dashed var(--muted);color:var(--ink)}
+.arrow{font-size:26px;color:var(--muted)}
+.flow p{margin-top:16px;max-width:60ch}
+
+/* summary tree */
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.tree .root{grid-column:1/-1;background:var(--accent);color:var(--accent-ink);border-radius:16px;padding:16px 20px;font-family:var(--f-display);font-weight:700;font-size:clamp(1.1rem,3vw,1.5rem)}
+.tree .br{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tree .br h3{font-size:15px;margin-bottom:10px}
+.tree ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.tree li{padding-left:16px;position:relative}
+.tree li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--warm)}
+
+/* game */
+.stage{background:var(--stage);color:var(--stage-fg);padding-block:clamp(48px,8vw,88px);scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
+.stage .eyebrow{color:var(--warm)}
+.stage h2{font-size:clamp(1.8rem,5vw,3rem);margin:10px 0 16px}
+.stage .intro{max-width:56ch;color:var(--stage-muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0}
+.rule{background:var(--stage-card);border-radius:14px;padding:16px}
+.rule b{display:block;font-size:15px;margin-bottom:4px}
+.rule span{font-size:14px;color:var(--stage-muted)}
+.best{margin-top:14px;font-size:14px;color:var(--stage-muted);min-height:1.6em}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--stage-muted)}
+.hud b{color:var(--stage-fg);font-variant-numeric:tabular-nums}
+.hud .grp{display:flex;gap:18px}
+.timer{height:8px;border-radius:99px;background:var(--stage-card);margin:12px 0 22px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--warm);transform-origin:left}
+.qtype{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--warm)}
+.qtext{font-family:var(--f-display);font-weight:500;font-size:clamp(1.15rem,3.2vw,1.8rem);line-height:1.3;margin:8px 0 20px;max-width:30ch;text-wrap:balance}
+.item{display:inline-block;background:var(--stage-card);border-radius:14px;padding:14px 22px;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:600;margin:6px 0 10px}
+.opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.opts[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:12px;border:0;border-radius:14px;padding:18px;min-height:76px;text-align:left;font-weight:600;font-size:16px;line-height:1.35;transition:transform .12s,opacity .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px)}
+.opt svg{flex:none;width:22px;height:22px}
+.opt.c0{background:var(--a1);color:var(--a1t)}
+.opt.c1{background:var(--a2);color:var(--a2t)}
+.opt.c2{background:var(--a3);color:var(--a3t)}
+.opt.c3{background:var(--a4);color:var(--a4t)}
+.opt:disabled{cursor:default}
+.opt.gone{visibility:hidden}
+.opt.dim{opacity:.35}
+.opt.right{outline:4px solid #fff;outline-offset:2px}
+.opt.wrong{opacity:.55;text-decoration:line-through}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.ghost{background:transparent;border:1.5px solid var(--hero-line);color:var(--stage-fg);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:500}
+.ghost:disabled{opacity:.4;cursor:default}
+.fb{margin-top:20px;background:var(--stage-card);border-radius:16px;padding:20px}
+.fb h3{font-size:1.15rem;margin-bottom:6px}
+.fb h3.ok{color:var(--ok)}
+.fb h3.bad{color:var(--bad)}
+.fb p{color:var(--stage-fg);max-width:62ch}
+.fb .pts{margin-top:8px;font-size:14px;color:var(--stage-muted)}
+.fb .btn{margin-top:16px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.rank{font-family:var(--f-display);font-size:clamp(2rem,6vw,3.4rem);font-weight:700;line-height:1.1;margin:6px 0 10px}
+.score{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:600;font-variant-numeric:tabular-nums}
+.tp{display:grid;gap:12px;margin-top:6px}
+.tp div.r{display:grid;gap:6px}
+.tp .lab{display:flex;justify-content:space-between;font-size:15px;gap:10px}
+.tp .trk{height:10px;border-radius:99px;background:var(--stage-card);overflow:hidden}
+.tp .trk i{display:block;height:100%;background:var(--ok)}
+.tp .trk i.low{background:var(--warm)}
+.again{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.weak a{color:var(--warm);font-weight:600}
+[hidden]{display:none!important}
+
+footer{padding-block:36px;color:var(--muted);font-size:14px}
+
+@media (max-width:760px){
+  .grid2,.res,.duo,.sides,.tree{grid-template-columns:1fr}
+  .tabs{grid-template-columns:1fr}
+  .tab{flex-direction:row;align-items:center;gap:12px}
+  .opts,.opts[data-n="3"]{grid-template-columns:1fr}
+  .hero .rings{opacity:.35;right:-30%}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">Бытие</div>
+    <nav class="links" id="links">
+      <a href="#being" data-go="being">Что это</a>
+      <a href="#forms" data-go="forms">Формы</a>
+      <a href="#modes" data-go="modes">Способы</a>
+      <a href="#debate" data-go="debate">Спор</a>
+      <a href="#recap" data-go="recap">Итог</a>
+      <a href="#game" data-go="game" class="cta">Квиз</a>
+    </nav>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<section class="hero">
+  <svg class="rings" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="var(--hero-line)" stroke-width="1.5">
+    <circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="215"/><circle cx="300" cy="300" r="140"/><circle cx="300" cy="300" r="66"/>
+    <circle cx="300" cy="300" r="7" fill="var(--warm)" stroke="none"/>
+    <circle cx="300" cy="85" r="6" fill="var(--accent)" stroke="none"/><circle cx="440" cy="300" r="6" fill="var(--hero-muted)" stroke="none"/><circle cx="118" cy="395" r="6" fill="var(--warm)" stroke="none"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">Философия · Онтология</div>
+    <h1>Бытие</h1>
+    <p class="lede">Всё, что существует: от камня на дороге до идеи справедливости.</p>
+    <div class="meta"><span>5 минут чтения</span><span>4 части</span><span>Квиз на 12 вопросов</span></div>
+    <div class="btns">
+      <a class="btn pri" href="#being" data-go="being">Начать читать</a>
+      <a class="btn sec" href="#game" data-go="game">Сразу в квиз</a>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="part" id="being">
+  <div class="wrap">
+    <div class="eyebrow">Часть 1 из 4</div>
+    <h2>Что такое бытие</h2>
+    <p class="prose">Бытие в философии — это фундаментальная категория, охватывающая <b>абсолютно всё, что объективно существует</b>: от материальных тел до нематериальных смыслов.</p>
+    <div class="spec">
+      <div class="ends"><span>Материальное</span><span>Нематериальное</span></div>
+      <div class="line"></div>
+      <div class="chips"><span class="chip">камень</span><span class="chip">река</span><span class="chip">стол</span><span class="chip">живое тело</span><span class="chip">поступок</span><span class="chip">мысль</span><span class="chip">язык</span><span class="chip">справедливость</span></div>
+      <p class="note">Всё на этой линии — бытие. Философия начинается с вопроса, как всё это упорядочить.</p>
+    </div>
+    <div class="recall"><small>Запомнить</small><p>Бытие — это всё, что существует, и материальное, и нематериальное.</p></div>
+  </div>
+</section>
+
+<section class="part" id="forms">
+  <div class="wrap">
+    <div class="eyebrow">Часть 2 из 4</div>
+    <h2>Три формы бытия</h2>
+    <p class="prose" style="margin-bottom:24px">Чтобы упорядочить это многообразие, принято выделять основные формы бытия. Выберите форму, чтобы раскрыть её.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+    <div class="recall"><small>Запомнить</small><p>Три формы: природа и вещи, человек, идеальное бытие.</p></div>
+  </div>
+</section>
+
+<section class="part" id="modes">
+  <div class="wrap">
+    <div class="eyebrow">Часть 3 из 4</div>
+    <h2>Действительное и потенциальное</h2>
+    <div class="grid2">
+      <div>
+        <p class="prose">Существующее не всегда дано нам в готовом виде, поэтому важно различать два способа бытия.</p>
+        <p class="prose" style="margin-top:16px"><b>Действительное бытие</b> — то, что уже реализовалось и проявлено здесь и сейчас.</p>
+        <p class="prose" style="margin-top:16px"><b>Потенциальное бытие</b> — скрытые возможности, заложенные в вещах.</p>
+        <p class="prose" style="margin-top:16px">Самый наглядный пример — семя. Оно уже реально существует как семя, но потенциально является будущим деревом. Двигайте ползунок и смотрите, как возможность становится действительностью.</p>
+      </div>
+      <div class="seed">
+        <svg viewBox="0 0 320 220" role="img" aria-label="Семя, которое растёт в дерево">
+          <line x1="20" y1="190" x2="300" y2="190" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+          <g id="ghost" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6">
+            <rect x="155" y="91" width="10" height="99" rx="3"/>
+            <circle cx="160" cy="62" r="52"/>
+          </g>
+          <rect id="trunk" x="159" y="190" width="2" height="0" rx="2" fill="var(--warm)"/>
+          <circle id="crown" cx="160" cy="190" r="0" fill="var(--accent)"/>
+          <ellipse id="seedEl" cx="160" cy="185" rx="8" ry="5.5" fill="var(--warm)"/>
+        </svg>
+        <div class="range"><label for="t">Время</label><input type="range" id="t" min="0" max="100" value="0"></div>
+        <div class="duo">
+          <div class="box act"><small>Действительное</small><strong id="actual">Семя</strong></div>
+          <div class="box pot"><small>Потенциальное</small><strong id="potential">Дерево</strong></div>
+        </div>
+        <p class="cap" id="cap"></p>
+      </div>
+    </div>
+    <div class="recall"><small>Запомнить</small><p>Действительное — уже есть. Потенциальное — может стать, и заложено в вещи.</p></div>
+  </div>
+</section>
+
+<section class="part" id="debate">
+  <div class="wrap">
+    <div class="eyebrow">Часть 4 из 4</div>
+    <h2>Главный спор: что первично?</h2>
+    <p class="prose" style="margin-bottom:24px">Из размышлений о природе, формах и способах существования мира выросли главные философские споры. Один из самых известных идёт между материализмом и идеализмом. Выберите сторону и посмотрите, как каждая отвечает на вопрос о первичности.</p>
+    <div class="sides">
+      <button class="side" id="s-mat" aria-pressed="true"><h3>Материализм</h3><p>В основе всего лежит объективная материя.</p></button>
+      <button class="side" id="s-ide" aria-pressed="false"><h3>Идеализм</h3><p>Мир порождён сознанием и идеей.</p></button>
+    </div>
+    <div class="flow" aria-live="polite">
+      <div class="row" id="flowrow"></div>
+      <p id="flowtxt"></p>
+    </div>
+    <div class="recall"><small>Запомнить</small><p>Спор о первичности: материализм ставит на первое место материю, идеализм ставит сознание и идею.</p></div>
+  </div>
+</section>
+
+<section class="part" id="recap">
+  <div class="wrap">
+    <div class="eyebrow">Итог</div>
+    <h2>Вся тема на одной схеме</h2>
+    <div class="tree">
+      <div class="root">Бытие — всё, что объективно существует</div>
+      <div class="br"><h3>Формы</h3><ul><li>Природа и созданные людьми вещи</li><li>Человек: живой и деятельный</li><li>Идеальное: сознание, идеи, культура</li></ul></div>
+      <div class="br"><h3>Способы</h3><ul><li>Действительное: уже проявлено здесь и сейчас</li><li>Потенциальное: скрытые возможности</li><li>Пример: семя и дерево</li></ul></div>
+      <div class="br"><h3>Спор</h3><ul><li>Материализм: первична объективная материя</li><li>Идеализм: мир порождён сознанием и идеей</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="stage" id="game">
+  <div class="wrap">
+    <!-- start -->
+    <div id="g-start">
+      <div class="eyebrow">Закрепление</div>
+      <h2>Квиз «Семя и дерево»</h2>
+      <p class="intro">12 вопросов по всей теме. Чем быстрее верный ответ, тем больше очков. В конце вы узнаете, чья вы стадия: семя, росток или дерево.</p>
+      <div class="rules">
+        <div class="rule"><b>Скорость и серия</b><span>До 1000 очков за ответ. Серия верных ответов даёт бонус до ×1.5.</span></div>
+        <div class="rule"><b>Подсказка 50/50</b><span>Две подсказки на игру убирают лишние варианты.</span></div>
+        <div class="rule"><b>Работа над ошибками</b><span>Неверные вопросы вернутся в конце, чтобы закрепить ответ.</span></div>
+        <div class="rule"><b>Объяснение</b><span>После каждого ответа коротко объясняем, почему так.</span></div>
+      </div>
+      <button class="btn pri" id="go">Начать игру</button>
+      <div class="best" id="best"></div>
+    </div>
+    <!-- play -->
+    <div id="g-play" hidden>
+      <div class="hud"><span id="h-q">Вопрос 1 из 12</span><span class="grp"><span>Очки <b id="h-s">0</b></span><span>Серия <b id="h-k">0</b></span></span></div>
+      <div class="timer"><i id="tbar"></i></div>
+      <div class="qtype" id="qtype"></div>
+      <div id="qitem"></div>
+      <h3 class="qtext" id="qtext"></h3>
+      <div class="opts" id="opts"></div>
+      <div class="tools"><button class="ghost" id="fifty">50/50 · осталось 2</button><span class="hud" id="keys">Клавиши 1–4</span></div>
+      <div class="fb" id="fb" hidden aria-live="polite"></div>
+    </div>
+    <!-- result -->
+    <div id="g-end" hidden>
+      <div class="res">
+        <div>
+          <div class="eyebrow">Результат</div>
+          <div class="rank" id="r-rank"></div>
+          <p class="intro" id="r-text"></p>
+          <p class="score" id="r-score" style="margin-top:18px"></p>
+          <p class="best" id="r-best"></p>
+          <div class="again"><button class="btn pri" id="again">Сыграть ещё раз</button><a class="btn sec" href="#being" data-go="being">Перечитать тему</a></div>
+        </div>
+        <div>
+          <div class="qtype">Точность по темам</div>
+          <div class="tp" id="r-topics"></div>
+          <p class="best weak" id="r-weak"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Бытие в философии · учебный сайт</div></footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---------- navigation ---------- */
+  function goTo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  $$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();goTo(a.getAttribute('data-go'))})});
+  var ids=['being','forms','modes','debate','recap','game'];
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
+      $$('#links a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-go')===en.target.id&&!a.classList.contains('cta'))});
+    }})},{rootMargin:'-40% 0px -55% 0px'});
+    ids.forEach(function(i){io.observe(document.getElementById(i))});
+  }
+  var prog=$('#prog');
+  function onScroll(){var h=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%'}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---------- forms tabs ---------- */
+  var FORMS=[
+    {n:'1',t:'Природа и вещи',d:'Бытие природы и созданных человеком вещей. Это мир, который существует вне нас: то, что создала природа, и то, что сделали люди.',c:['гора','река','дерево','дом','инструмент']},
+    {n:'2',t:'Человек',d:'Бытие самого человека как живого и деятельного существа. Человек не просто предмет среди предметов: он живёт, действует и меняет мир.',c:['живое тело','поступки','труд','жизнь']},
+    {n:'3',t:'Идеальное',d:'Мир нашего сознания, идей и культуры. Его нельзя потрогать, но он существует и влияет на всё остальное.',c:['мысль','идея справедливости','язык','традиция','культура']}
+  ];
+  var tabs=$('#tabs'),panel=$('#panel');
+  FORMS.forEach(function(f,i){
+    var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0?'true':'false');
+    b.innerHTML='<span class="n">'+f.n+'</span><b>'+f.t+'</b>';
+    b.addEventListener('click',function(){showForm(i)});tabs.appendChild(b);
+  });
+  function showForm(i){
+    $$('.tab',tabs).forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false')});
+    var f=FORMS[i];
+    panel.innerHTML='<h3>'+f.t+'</h3><p>'+f.d+'</p><div class="chips">'+f.c.map(function(x){return '<span class="chip">'+x+'</span>'}).join('')+'</div>';
+  }
+  showForm(0);
+
+  /* ---------- seed slider ---------- */
+  var T=$('#t'),trunk=$('#trunk'),crown=$('#crown'),seedEl=$('#seedEl'),ghost=$('#ghost');
+  function grow(){
+    var t=+T.value;
+    var h=t<=10?0:(t-10)*1.1, w=2+t/100*8, r=t<35?0:(t-35)/65*52, top=190-h;
+    trunk.setAttribute('x',160-w/2);trunk.setAttribute('width',w);trunk.setAttribute('y',top);trunk.setAttribute('height',h);
+    crown.setAttribute('r',r);crown.setAttribute('cy',top-r*0.55);
+    seedEl.style.display=t<12?'block':'none';
+    ghost.style.opacity=Math.max(0,1-t/100);
+    var a,p,c;
+    if(t<12){a='Семя';p='Дерево';c='Семя уже существует как семя: это действительное бытие. Дерево пока только возможность, она скрыта в самом семени.'}
+    else if(t<45){a='Росток';p='Дерево';c='Часть возможности уже стала действительностью. Росток есть сейчас, а дерево всё ещё впереди.'}
+    else if(t<85){a='Молодое дерево';p='Взрослое дерево';c='Чем больше возможностей реализуется, тем меньше остаётся потенциального.'}
+    else{a='Дерево';p='Реализовано';c='Возможность реализовалась: потенциальное бытие стало действительным.'}
+    $('#actual').textContent=a;$('#potential').textContent=p;$('#cap').textContent=c;
+  }
+  T.addEventListener('input',grow);grow();
+
+  /* ---------- debate ---------- */
+  var DEB={
+    mat:{first:'Материя',second:'Сознание',txt:'Материализм: в основе всего лежит объективная материя. Сознание вторично, оно возникает на её основе.'},
+    ide:{first:'Сознание и идея',second:'Мир',txt:'Идеализм: мир порождён сознанием и идеей. Именно они стоят в основе всего.'}
+  };
+  function side(k){
+    $('#s-mat').setAttribute('aria-pressed',k==='mat');$('#s-ide').setAttribute('aria-pressed',k==='ide');
+    var d=DEB[k];
+    $('#flowrow').innerHTML='<div class="node first"><small>Первично</small>'+d.first+'</div><span class="arrow" aria-hidden="true">→</span><div class="node second"><small>Вторично</small>'+d.second+'</div>';
+    $('#flowtxt').textContent=d.txt;
+  }
+  $('#s-mat').addEventListener('click',function(){side('mat')});
+  $('#s-ide').addEventListener('click',function(){side('ide')});
+  side('mat');
+
+  /* ---------- quiz ---------- */
+  var FORM3=['Природа и вещи','Человек','Идеальное'], MODE2=['Действительное','Потенциальное'], SCH2=['Материализм','Идеализм'], TF=['Верно','Неверно'];
+  var Q=[
+    {t:'mc',tp:'Определение',q:'Что в философии называют бытием?',o:['Только материальные вещи вокруг нас','Всё, что объективно существует, от тел до смыслов','Только то, что человек видит своими глазами','Только мир идей и сознания'],a:1,e:'Бытие охватывает абсолютно всё существующее: и материальные тела, и нематериальные смыслы.'},
+    {t:'tf',tp:'Определение',q:'Бытие охватывает только материальные тела.',o:TF,a:1,e:'Неверно. В бытие входят и нематериальные смыслы, например идеи.'},
+    {t:'mc',tp:'Формы',q:'Сколько основных форм бытия выделяют в этой теме?',o:['Две','Три','Четыре','Пять'],a:1,e:'Три формы: природа и вещи, человек, идеальное бытие.'},
+    {t:'cl',tp:'Формы',item:'Горная река',q:'К какой форме бытия это относится?',o:FORM3,a:0,e:'Река часть природы. К этой же форме относятся и вещи, созданные человеком.'},
+    {t:'cl',tp:'Формы',item:'Идея справедливости',q:'К какой форме бытия это относится?',o:FORM3,a:2,e:'Идеи принадлежат миру сознания и культуры, то есть идеальному бытию.'},
+    {t:'cl',tp:'Формы',item:'Человек, который учится и работает',q:'К какой форме бытия это относится?',o:FORM3,a:1,e:'Человек выделяется как живое и деятельное существо, у него своя форма бытия.'},
+    {t:'mc',tp:'Способы',q:'Что такое действительное бытие?',o:['Скрытые возможности вещей','То, что уже реализовалось и проявлено здесь и сейчас','То, что существует только в мыслях','То, что появится в будущем'],a:1,e:'Действительное бытие уже проявлено. Скрытые возможности называются потенциальным бытием.'},
+    {t:'tf',tp:'Способы',q:'Семя уже существует как семя, но потенциально является будущим деревом.',o:TF,a:0,e:'Верно. Это самый наглядный пример: действительное и потенциальное в одной вещи.'},
+    {t:'cl',tp:'Способы',item:'Будущее дерево, заложенное в семени',q:'Какой это способ бытия?',o:MODE2,a:1,e:'Дерево пока не существует в готовом виде, оно лишь возможность, поэтому это потенциальное бытие.'},
+    {t:'mc',tp:'Спор',q:'О чём спорят материализм и идеализм?',o:['О том, существует ли мир','О том, что первично: материя или сознание и идея','О том, сколько форм бытия бывает','О том, можно ли познать мир'],a:1,e:'Это спор о первичности: лежит в основе всего материя или идея.'},
+    {t:'cl',tp:'Спор',item:'Мир порождён сознанием и идеей',q:'Какое это направление?',o:SCH2,a:1,e:'Так отвечает идеализм. Материализм ищет основу мира в объективной материи.'},
+    {t:'tf',tp:'Спор',q:'Материализм считает, что мир порождён идеей.',o:TF,a:1,e:'Неверно. По материализму в основе всего лежит объективная материя.'}
+  ];
+  var TOPICS=[{n:'Определение',s:'being'},{n:'Формы',s:'forms'},{n:'Способы',s:'modes'},{n:'Спор',s:'debate'}];
+  var LABEL={mc:'Выбери ответ',tf:'Верно или нет?',cl:'Классифицируй'};
+  var SHAPES=[
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 21H2z" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12z" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor"/></svg>'];
+  var LIMIT=20, st=null, timer=null, tStart=0;
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function prep(q,retry){
+    var o=q.o.map(function(x,i){return {x:x,ok:i===q.a}});
+    if(q.t==='mc')o=shuffle(o);
+    return {q:q,opts:o,retry:!!retry};
+  }
+  function best(){try{return +localStorage.getItem('being-best')||0}catch(e){return 0}}
+  function saveBest(v){try{localStorage.setItem('being-best',String(v))}catch(e){}}
+  function show(id){['g-start','g-play','g-end'].forEach(function(x){$('#'+x).hidden=x!==id})}
+  function refreshBest(){var b=best();$('#best').textContent=b?'Ваш рекорд: '+b+' очков':''}
+  refreshBest();
+
+  function start(){
+    st={queue:Q.map(function(q){return prep(q,false)}),i:0,score:0,streak:0,lifes:2,locked:false,topic:{},correct1:0,first:0};
+    TOPICS.forEach(function(t){st.topic[t.n]={c:0,n:0}});
+    show('g-play');goTo('game');next(true);
+  }
+  function hud(){
+    $('#h-q').textContent='Вопрос '+(st.i+1)+' из '+st.queue.length+(st.queue[st.i]&&st.queue[st.i].retry?' · повторение':'');
+    $('#h-s').textContent=st.score;$('#h-k').textContent=st.streak;
+    var f=$('#fifty');f.textContent='50/50 · осталось '+st.lifes;
+  }
+  function next(first){
+    if(!first)st.i++;
+    if(st.i>=st.queue.length){return finish()}
+    var p=st.queue[st.i],q=p.q;st.locked=false;
+    $('#fb').hidden=true;
+    $('#qtype').textContent=LABEL[q.t];
+    $('#qitem').innerHTML=q.item?'<div class="item">«'+q.item+'»</div>':'';
+    $('#qtext').textContent=q.q;
+    var box=$('#opts');box.setAttribute('data-n',p.opts.length);box.innerHTML='';
+    p.opts.forEach(function(o,k){
+      var b=document.createElement('button');b.className='opt c'+k;b.setAttribute('data-k',k);
+      b.innerHTML=SHAPES[k]+'<span>'+o.x+'</span>';
+      b.addEventListener('click',function(){answer(k)});box.appendChild(b);
+    });
+    $('#fifty').disabled=st.lifes<=0||p.opts.length<3||p.retry;
+    $('#keys').textContent='Клавиши 1–'+p.opts.length;
+    hud();startTimer();
+  }
+  function startTimer(){
+    clearInterval(timer);tStart=Date.now();var bar=$('#tbar');bar.style.transform='scaleX(1)';
+    timer=setInterval(function(){
+      var left=LIMIT-(Date.now()-tStart)/1000;
+      bar.style.transform='scaleX('+Math.max(0,left/LIMIT)+')';
+      if(left<=0){clearInterval(timer);answer(-1)}
+    },100);
+  }
+  function answer(k){
+    if(!st||st.locked)return;st.locked=true;clearInterval(timer);
+    var p=st.queue[st.i],q=p.q,left=Math.max(0,LIMIT-(Date.now()-tStart)/1000);
+    var ok=k>=0&&p.opts[k].ok, pts=0, note='';
+    if(ok){
+      if(p.retry){pts=250;note='Повторение: 250 очков'}
+      else{
+        var mult=1+0.1*Math.min(st.streak,5);
+        pts=Math.round((500+500*left/LIMIT)*mult);
+        note='+'+pts+' очков'+(mult>1?' · серия ×'+mult.toFixed(1):'');
+      }
+      st.streak++;st.score+=pts;
+    }else{
+      st.streak=0;note=k<0?'Время вышло':'Очков нет';
+      if(!p.retry)st.queue.push(prep(q,true));
+    }
+    if(!p.retry){var tt=st.topic[q.tp];tt.n++;if(ok){tt.c++;st.correct1++}st.first++}
+    $$('.opt').forEach(function(b,j){
+      b.disabled=true;
+      if(p.opts[j].ok)b.classList.add('right');
+      else if(j===k)b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    var fb=$('#fb');
+    fb.innerHTML='<h3 class="'+(ok?'ok':'bad')+'">'+(ok?'Верно':(k<0?'Время вышло':'Неверно'))+'</h3><p>'+q.e+'</p><div class="pts">'+note+'</div><button class="btn pri" id="nx">'+(st.i+1>=st.queue.length?'Показать результат':'Дальше')+'</button>';
+    fb.hidden=false;hud();
+    var nx=$('#nx');nx.addEventListener('click',function(){next(false)});nx.focus({preventScroll:true});
+    fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+  }
+  $('#fifty').addEventListener('click',function(){
+    if(!st||st.locked||st.lifes<=0)return;
+    var p=st.queue[st.i];if(p.opts.length<3)return;
+    var wrong=[];p.opts.forEach(function(o,j){if(!o.ok)wrong.push(j)});
+    var drop=shuffle(wrong).slice(0,Math.floor(p.opts.length/2));
+    drop.forEach(function(j){var b=$('.opt[data-k="'+j+'"]');b.classList.add('gone');b.disabled=true});
+    st.lifes--;hud();$('#fifty').disabled=true;
+  });
+  document.addEventListener('keydown',function(e){
+    if(!st||$('#g-play').hidden||st.locked)return;
+    var n=parseInt(e.key,10);
+    if(n>=1&&n<=st.queue[st.i].opts.length){var b=$('.opt[data-k="'+(n-1)+'"]');if(b&&!b.disabled)answer(n-1)}
+  });
+
+  function finish(){
+    clearInterval(timer);show('g-end');
+    var acc=st.first?st.correct1/st.first:0, pct=Math.round(acc*100);
+    var rank,text;
+    if(acc>=0.85){rank='Дерево';text='Вы владеете темой: возможность стала действительностью.'}
+    else if(acc>=0.6){rank='Росток';text='Хороший рост. Ещё немного, и понимание окрепнет.'}
+    else{rank='Семя';text='Потенциал уже есть. Перечитайте слабые места и сыграйте ещё раз.'}
+    $('#r-rank').textContent=rank;$('#r-text').textContent=text;
+    $('#r-score').textContent=st.score+' очков · точность '+pct+'%';
+    var b=best(),isNew=st.score>b;if(isNew)saveBest(st.score);
+    $('#r-best').textContent=isNew?'Новый рекорд!':'Рекорд: '+b+' очков';
+    var rows='',weak=[];
+    TOPICS.forEach(function(t){
+      var d=st.topic[t.n],p=d.n?Math.round(d.c/d.n*100):0;
+      rows+='<div class="r"><div class="lab"><span>'+t.n+'</span><span>'+d.c+' из '+d.n+'</span></div><div class="trk"><i class="'+(p<100?'low':'')+'" style="width:'+p+'%"></i></div></div>';
+      if(d.n&&d.c<d.n)weak.push(t);
+    });
+    $('#r-topics').innerHTML=rows;
+    var w=$('#r-weak');
+    if(weak.length){
+      w.innerHTML='Стоит перечитать: '+weak.map(function(t){return '<a href="#'+t.s+'" data-go="'+t.s+'">'+t.n+'</a>'}).join(', ');
+      $$('[data-go]',w).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();goTo(a.getAttribute('data-go'))})});
+    }else w.textContent='Все темы с первого раза. Отличный результат.';
+    refreshBest();
+  }
+  $('#go').addEventListener('click',start);
+  $('#again').addEventListener('click',start);
+})();
+</script>
+
+</body>
+</html>
